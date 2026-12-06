@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 
 interface StoreOptionalCatchAllPageProps {
   params: Promise<{
@@ -16,10 +15,7 @@ export default async function StoreOptionalCatchAllPage({
   const fullPath = isBaseRoute ? "/store" : `/store/${segments.join("/")}`;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="rounded-xl border border-slate-200 bg-white p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
             Optional Catch-All Route · /store/[[...slug]]
@@ -105,7 +101,6 @@ export default async function StoreOptionalCatchAllPage({
             </Link>
           </div>
         </div>
-      </main>
     </div>
   );
 }

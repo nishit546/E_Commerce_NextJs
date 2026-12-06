@@ -1,16 +1,12 @@
 import Link from "next/link";
 import ContactSubmitDemo from "@/components/ContactSubmitDemo";
-import Navbar from "@/components/Navbar";
 
 export default function ContactPage() {
   const storeName =
     process.env.NEXT_PUBLIC_STORE_NAME || "My E-commerce Store";
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="rounded-xl border border-slate-200 bg-white p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
             Support · /contact
@@ -51,7 +47,6 @@ export default function ContactPage() {
             </Link>
           </div>
         </div>
-      </main>
     </div>
   );
 }

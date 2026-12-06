@@ -1,12 +1,8 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 
 export default function CategoriesPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="rounded-xl border border-slate-200 bg-white p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
             Category Hierarchy · Level 1 (Root)
@@ -55,7 +51,6 @@ export default function CategoriesPage() {
             </Link>
           </div>
         </div>
-      </main>
     </div>
   );
 }

@@ -1,12 +1,8 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
             Redirect Destination · /login
@@ -39,7 +35,6 @@ export default function LoginPage() {
             </Link>
           </div>
         </div>
-      </main>
     </div>
   );
 }

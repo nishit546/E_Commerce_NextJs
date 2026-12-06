@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -34,11 +33,7 @@ export default async function ProductsPage({
   const sort = normalizeParam(resolvedParams.sort);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-16">
-        <div className="rounded-xl border border-slate-200 bg-white p-8">
+    <div className="rounded-xl border border-slate-200 bg-white p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
             Store Catalog · Search Parameters
           </p>
@@ -159,8 +154,6 @@ export default async function ProductsPage({
               ))}
             </div>
           </div>
-        </div>
-      </main>
     </div>
   );
 }

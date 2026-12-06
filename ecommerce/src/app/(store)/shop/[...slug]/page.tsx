@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 
 interface ShopCatchAllPageProps {
   params: Promise<{
@@ -14,10 +13,7 @@ export default async function ShopCatchAllPage({
   const fullPath = `/shop/${slug.join("/")}`;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
-
-      <main className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="rounded-xl border border-slate-200 bg-white p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
             Catch-All Route · /shop/[...slug]
@@ -86,7 +82,6 @@ export default async function ShopCatchAllPage({
             </Link>
           </div>
         </div>
-      </main>
     </div>
   );
 }

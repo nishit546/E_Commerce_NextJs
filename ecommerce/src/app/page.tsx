@@ -1,5 +1,3 @@
-import Navbar from "@/components/Navbar";
-
 const featuredPlaceholders = [
   {
     id: 1,
@@ -29,10 +27,7 @@ export default function Home() {
     process.env.NEXT_PUBLIC_STORE_NAME || "My E-commerce Store";
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Navbar />
-
-      <main>
+    <div>
         {/* Hero Section */}
         <section className="border-b border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
@@ -103,15 +98,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-8 text-sm text-slate-500 sm:flex-row">
-          <p>{storeName}</p>
-          <p>Modern essentials for everyday life.</p>
-        </div>
-      </footer>
     </div>
   );
 }
