@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
 
 const featuredPlaceholders = [
   {
@@ -30,27 +30,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Store Header */}
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/images/logo.png"
-              alt={`${storeName} logo`}
-              width={40}
-              height={40}
-              priority
-              className="h-10 w-10 rounded-lg object-contain"
-            />
-            <span className="text-lg font-semibold tracking-tight text-slate-900">
-              {storeName}
-            </span>
-          </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-            New Collection
-          </span>
-        </div>
-      </header>
+      <Navbar />
 
       <main>
         {/* Hero Section */}
