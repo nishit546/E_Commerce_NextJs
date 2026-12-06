@@ -1,11 +1,14 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import BackButton from "@/components/BackButton";
 import AddToCartButton from "@/components/products/AddToCartButton";
 import InteractiveWrapper from "@/components/products/InteractiveWrapper";
+import ProductExtraInfo from "@/components/products/ProductExtraInfo";
 import QuantitySelector from "@/components/products/QuantitySelector";
 import VariantSelector from "@/components/products/VariantSelector";
-import { getProductById } from "@/lib/products";
+import { fetchProductById } from "@/lib/api";
 
 interface ProductDetailPageProps {
   params: Promise<{
@@ -13,103 +16,100 @@ interface ProductDetailPageProps {
   }>;
 }
 
+function formatPrice(price: number | boolean): string {
+  if (typeof price === "number") {
+    return `$${price.toFixed(2)}`;
+  }
+  return "Available";
+}
+
 export default async function ProductDetailPage({
   params,
 }: ProductDetailPageProps) {
   const { id } = await params;
-  const product = getProductById(id);
+  const product = await fetchProductById(id);
 
   if (!product) {
-    return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-          Dynamic Product Route · /products/[id]
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
-          Product Not Found
-        </h1>
-        <p className="mt-3 max-w-xl text-slate-600">
-          No product matched ID{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm">
-            {id}
-          </code>
-          . Try selecting one of the available products from the catalog.
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <BackButton label="Back to Previous Page" />
-          <Link
-            href="/products"
-            className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800"
-          >
-            Browse All Products
-          </Link>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
+  const imageSrc = product.image || product.images?.[0] || "/images/logo.png";
+
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-8">
+    <div className="space-y-6 rounded-xl border border-slate-200 bg-white p-8">
       <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
         Dynamic Product Route · Server Component
       </p>
 
       {/* Server-rendered product details composed inside a Client Component via children */}
-      <div className="mt-4">
-        <InteractiveWrapper>
-          <div className="grid gap-8 md:grid-cols-[200px_1fr]">
-            <div className="flex items-center justify-center rounded-lg border border-slate-200 bg-white p-6">
-              <Image
-                src={product.images[0] ?? "/images/logo.png"}
-                alt={product.name}
-                width={140}
-                height={140}
-                className="h-32 w-32 object-contain"
-              />
+      <InteractiveWrapper>
+        <div className="grid gap-8 md:grid-cols-[240px_1fr]">
+          <div className="relative h-60 w-full overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <Image
+              src={imageSrc}
+              alt={product.name}
+              fill
+              sizes="(max-width: 768px) 100vw, 240px"
+              className="object-cover"
+            />
+          </div>
+
+          <div>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-teal-700">
+              <span>{product.brand}</span>
+              <span>·</span>
+              <span>{product.category}</span>
+              <span>·</span>
+              <span>ID: {product.id}</span>
             </div>
 
-            <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-teal-700">
-                <span>{product.brand}</span>
-                <span>·</span>
-                <span>{product.category}</span>
-                <span>·</span>
-                <span>ID: {product.id}</span>
-              </div>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {product.name}
+            </h1>
 
-              <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                {product.name}
-              </h1>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              {product.description}
+            </p>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {product.description}
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <p className="text-2xl font-bold text-slate-900">
+                {formatPrice(product.price)}
               </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-6">
-                <p className="text-2xl font-bold text-slate-900">
-                  ${product.price.toFixed(2)}
-                </p>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
-                  Rating: {product.rating.toFixed(1)} / 5
-                </span>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
-                  In Stock: {product.stock}
-                </span>
-              </div>
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
+                Rating: {Number(product.rating).toFixed(1)} / 5
+              </span>
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
+                In Stock: {product.stock}
+              </span>
             </div>
           </div>
-        </InteractiveWrapper>
-      </div>
+        </div>
+      </InteractiveWrapper>
+
+      {/* Suspense-based asynchronous section */}
+      <Suspense
+        fallback={
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-500">
+            Loading additional product information...
+          </div>
+        }
+      >
+        <ProductExtraInfo product={product} />
+      </Suspense>
 
       {/* Interactive Client Components receiving serializable props from Server */}
-      <div className="mt-8 space-y-6 border-t border-slate-200 pt-8">
-        <VariantSelector variants={product.variants} />
+      <div className="space-y-6 border-t border-slate-200 pt-8">
+        {product.variants && product.variants.length > 0 && (
+          <VariantSelector variants={product.variants} />
+        )}
 
         <QuantitySelector />
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <AddToCartButton productId={product.id} productName={product.name} />
+          <AddToCartButton
+            productId={String(product.id)}
+            productName={product.name}
+          />
           <BackButton label="Back to Previous Page" />
           <Link
             href="/products"
