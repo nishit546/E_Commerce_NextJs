@@ -1,10 +1,9 @@
-import type { ReactNode } from "react";
 import ProductSidebar from "@/components/products/ProductSidebar";
 
 export default function ProductsLayout({
   children,
 }: {
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">
