@@ -61,3 +61,76 @@ export async function fetchProductById(id: string): Promise<Product | null> {
   const payload: ProductDetailApiResponse = await response.json();
   return payload.data;
 }
+
+export interface ProductMutationInput {
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  stock: number;
+  image: string;
+}
+
+export async function createProductOnApi(
+  input: ProductMutationInput
+): Promise<Product> {
+  const response = await fetch(`${getApiBaseUrl()}/products`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to create product (status ${response.status})`);
+  }
+
+  const payload: ProductDetailApiResponse = await response.json();
+  return payload.data;
+}
+
+export async function updateProductOnApi(
+  id: string,
+  input: ProductMutationInput
+): Promise<Product | null> {
+  const response = await fetch(
+    `${getApiBaseUrl()}/products/${encodeURIComponent(id)}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    }
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Failed to update product (status ${response.status})`);
+  }
+
+  const payload: ProductDetailApiResponse = await response.json();
+  return payload.data;
+}
+
+export async function deleteProductOnApi(id: string): Promise<boolean> {
+  const response = await fetch(
+    `${getApiBaseUrl()}/products/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+      cache: "no-store",
+    }
+  );
+
+  if (response.status === 404) {
+    return false;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Failed to delete product (status ${response.status})`);
+  }
+
+  return true;
+}
