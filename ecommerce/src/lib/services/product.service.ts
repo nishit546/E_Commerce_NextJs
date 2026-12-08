@@ -16,8 +16,11 @@ export async function getProducts(
   return fetchProducts(params);
 }
 
-export async function getProductById(id: string): Promise<Product | null> {
-  return fetchProductById(id);
+export async function getProductById(
+  id: string,
+  options?: { noStore?: boolean }
+): Promise<Product | null> {
+  return fetchProductById(id, options);
 }
 
 export async function createProduct(
@@ -37,7 +40,7 @@ export async function patchProduct(
   id: string,
   partialData: ProductPatchValues
 ): Promise<Product | null> {
-  const existing = await fetchProductById(id);
+  const existing = await fetchProductById(id, { noStore: true });
   if (!existing) {
     return null;
   }

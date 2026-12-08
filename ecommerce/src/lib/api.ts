@@ -44,10 +44,13 @@ export async function fetchProducts({
   return response.json();
 }
 
-export async function fetchProductById(id: string): Promise<Product | null> {
+export async function fetchProductById(
+  id: string,
+  options?: { noStore?: boolean }
+): Promise<Product | null> {
   const response = await fetch(
     `${getApiBaseUrl()}/products/${encodeURIComponent(id)}`,
-    { next: { revalidate: 60 } }
+    options?.noStore ? { cache: "no-store" } : { next: { revalidate: 60 } }
   );
 
   if (response.status === 404) {

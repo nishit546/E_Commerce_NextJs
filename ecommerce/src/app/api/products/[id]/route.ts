@@ -30,7 +30,7 @@ export async function GET(
 ) {
   try {
     const { id } = await context.params;
-    const product = await getProductById(id);
+    const product = await getProductById(id, { noStore: true });
 
     if (!product) {
       return NextResponse.json(
