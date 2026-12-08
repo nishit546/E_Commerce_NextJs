@@ -9,6 +9,7 @@ const navItems = [
   { label: "Products", href: "/products" },
   { label: "Categories", href: "/categories" },
   { label: "Contact", href: "/contact" },
+  { label: "Admin", href: "/admin/products" },
 ];
 
 export default function Navbar() {
