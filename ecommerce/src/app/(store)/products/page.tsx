@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { fetchProducts } from "@/lib/api";
 
+export const revalidate = 60;
+
 interface ProductsPageProps {
   searchParams: Promise<{
     category?: string | string[];

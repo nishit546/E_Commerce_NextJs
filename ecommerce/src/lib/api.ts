@@ -34,7 +34,7 @@ export async function fetchProducts({
 
   const response = await fetch(
     `${getApiBaseUrl()}/products?${params.toString()}`,
-    { cache: "no-store" }
+    { next: { revalidate: 60 } }
   );
 
   if (!response.ok) {
@@ -47,7 +47,7 @@ export async function fetchProducts({
 export async function fetchProductById(id: string): Promise<Product | null> {
   const response = await fetch(
     `${getApiBaseUrl()}/products/${encodeURIComponent(id)}`,
-    { cache: "no-store" }
+    { next: { revalidate: 60 } }
   );
 
   if (response.status === 404) {
