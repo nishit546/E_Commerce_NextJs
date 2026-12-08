@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ProductFilters from "@/components/products/ProductFilters";
-import { fetchProducts } from "@/lib/api";
+import { getProducts } from "@/lib/services/product.service";
 
 export const revalidate = 60;
 
@@ -47,7 +47,7 @@ export default async function ProductsPage({
   const page = rawPage ? Number.parseInt(rawPage, 10) || 1 : 1;
   const limit = rawLimit ? Number.parseInt(rawLimit, 10) || 12 : 12;
 
-  const { data: productList, pagination } = await fetchProducts({
+  const { data: productList, pagination } = await getProducts({
     category,
     subCategory,
     page,
@@ -59,7 +59,7 @@ export default async function ProductsPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-            Store Catalog · ISR (60s) + Client Filtering
+            Store Catalog · MongoDB + ISR (60s) + Client Filtering
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
             Products

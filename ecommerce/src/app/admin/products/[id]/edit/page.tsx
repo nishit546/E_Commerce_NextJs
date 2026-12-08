@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { updateProductAction } from "@/app/admin/products/actions";
 import ProductForm from "@/components/admin/ProductForm";
-import { fetchProductById } from "@/lib/api";
+import { getProductById } from "@/lib/services/product.service";
 
 interface EditProductPageProps {
   params: Promise<{
@@ -14,7 +14,7 @@ export default async function EditProductPage({
   params,
 }: EditProductPageProps) {
   const { id } = await params;
-  const product = await fetchProductById(id);
+  const product = await getProductById(id, { noStore: true });
 
   if (!product) {
     notFound();

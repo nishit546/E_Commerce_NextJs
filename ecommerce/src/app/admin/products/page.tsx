@@ -1,6 +1,6 @@
 import Link from "next/link";
 import DeleteProductButton from "@/components/admin/DeleteProductButton";
-import { fetchProducts } from "@/lib/api";
+import { getProducts } from "@/lib/services/product.service";
 
 interface AdminProductsPageProps {
   searchParams: Promise<{
@@ -24,7 +24,7 @@ export default async function AdminProductsPage({
     : resolvedParams.page;
   const page = rawPage ? Number.parseInt(rawPage, 10) || 1 : 1;
 
-  const { data: productList, pagination } = await fetchProducts({
+  const { data: productList, pagination } = await getProducts({
     page,
     limit: 12,
   });
