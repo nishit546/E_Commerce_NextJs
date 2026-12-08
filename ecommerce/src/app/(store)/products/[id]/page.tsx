@@ -10,6 +10,7 @@ import QuantitySelector from "@/components/products/QuantitySelector";
 import VariantSelector from "@/components/products/VariantSelector";
 import { fetchProductById, fetchProducts } from "@/lib/api";
 
+export const revalidate = 60;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
