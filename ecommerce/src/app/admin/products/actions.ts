@@ -4,11 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import {
-  createProductOnApi,
-  deleteProductOnApi,
-  fetchProductById,
-  updateProductOnApi,
-} from "@/lib/api";
+  createProduct,
+  deleteProduct,
+  getProductById,
+  updateProduct,
+} from "@/lib/services/product.service";
 import {
   type ProductActionState,
   type ProductFieldName,
@@ -91,7 +91,7 @@ export async function createProductAction(
 
   let createdId: string | number;
   try {
-    const created = await createProductOnApi(validation.data);
+    const created = await createProduct(validation.data);
     createdId = created.id;
   } catch {
     return {
@@ -124,7 +124,7 @@ export async function updateProductAction(
 
   let existingProduct = null;
   try {
-    existingProduct = await fetchProductById(id);
+    existingProduct = await getProductById(id);
   } catch {
     return {
       success: false,
@@ -147,7 +147,7 @@ export async function updateProductAction(
   }
 
   try {
-    const updated = await updateProductOnApi(id, validation.data);
+    const updated = await updateProduct(id, validation.data);
     if (!updated) {
       return {
         success: false,
@@ -182,7 +182,7 @@ export async function deleteProductAction(
   }
 
   try {
-    const existing = await fetchProductById(id);
+    const existing = await getProductById(id);
     if (!existing) {
       return {
         success: false,
@@ -190,7 +190,7 @@ export async function deleteProductAction(
       };
     }
 
-    const deleted = await deleteProductOnApi(id);
+    const deleted = await deleteProduct(id);
     if (!deleted) {
       return {
         success: false,
