@@ -55,16 +55,16 @@ export default async function ProductsPage({
   });
 
   return (
-    <div className="rounded-2xl border border-[#E8E0D5] bg-white p-8 shadow-xs">
+    <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
             Store Catalog · MongoDB + ISR (60s)
           </p>
-          <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#241E1A]">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
             Products
           </h1>
-          <p className="mt-2 text-sm text-[#5E544C]">
+          <p className="mt-2 text-sm text-gray-600">
             Showing {productList.length} of {pagination.totalProducts} products
             {category ? ` in "${category}"` : ""}
             {subCategory ? ` / "${subCategory}"` : ""}.
@@ -74,19 +74,19 @@ export default async function ProductsPage({
         <div className="flex flex-wrap gap-2">
           <Link
             href="/products"
-            className="rounded-full border border-[#E8E0D5] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-medium text-[#5E544C] hover:bg-[#EFE8DE]"
+            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
           >
             All Products
           </Link>
           <Link
             href="/products?category=electronics"
-            className="rounded-full border border-[#E8E0D5] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-medium text-[#5E544C] hover:bg-[#EFE8DE]"
+            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
           >
             Electronics
           </Link>
           <Link
             href="/products?category=electronics&subCategory=mobile"
-            className="rounded-full border border-[#E8E0D5] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-medium text-[#5E544C] hover:bg-[#EFE8DE]"
+            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
           >
             Electronics / Mobile
           </Link>
@@ -136,7 +136,7 @@ export default async function ProductsPage({
                   category,
                   subCategory
                 )}
-                className="rounded-full bg-[#C85A32] px-5 py-2 text-sm font-semibold text-white hover:bg-[#B04A26]"
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
               >
                 Next
               </Link>

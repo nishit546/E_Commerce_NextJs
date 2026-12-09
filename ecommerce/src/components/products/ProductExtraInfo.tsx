@@ -13,34 +13,34 @@ export default async function ProductExtraInfo({
   }
 
   return (
-    <div className="rounded-2xl border border-[#E8E0D5] bg-[#EDF5F2]/60 p-6">
-      <p className="text-xs font-semibold uppercase tracking-widest text-[#2D5A4C]">
+    <div className="rounded-xl border border-gray-200 bg-gray-50 p-6">
+      <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
         Additional Product Information · Suspense Section
       </p>
       <dl className="mt-4 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-[#E8E0D5] bg-white p-4">
-          <dt className="text-xs font-medium uppercase tracking-wider text-[#8C7F75]">
+        <div className="rounded-lg border border-gray-200 bg-white p-4">
+          <dt className="text-xs font-medium uppercase tracking-wider text-gray-500">
             Subcategory
           </dt>
-          <dd className="mt-1 text-sm font-semibold capitalize text-[#241E1A]">
+          <dd className="mt-1 text-sm font-semibold capitalize text-gray-900">
             {product.subcategory || "General"}
           </dd>
         </div>
 
-        <div className="rounded-xl border border-[#E8E0D5] bg-white p-4">
-          <dt className="text-xs font-medium uppercase tracking-wider text-[#8C7F75]">
+        <div className="rounded-lg border border-gray-200 bg-white p-4">
+          <dt className="text-xs font-medium uppercase tracking-wider text-gray-500">
             Customer Reviews
           </dt>
-          <dd className="mt-1 text-sm font-semibold text-[#241E1A]">
+          <dd className="mt-1 text-sm font-semibold text-gray-900">
             {product.reviewCount ?? 0} verified reviews
           </dd>
         </div>
 
-        <div className="rounded-xl border border-[#E8E0D5] bg-white p-4">
-          <dt className="text-xs font-medium uppercase tracking-wider text-[#8C7F75]">
+        <div className="rounded-lg border border-gray-200 bg-white p-4">
+          <dt className="text-xs font-medium uppercase tracking-wider text-gray-500">
             Availability Status
           </dt>
-          <dd className="mt-1 text-sm font-semibold text-[#2D5A4C]">
+          <dd className="mt-1 text-sm font-semibold text-emerald-700">
             {product.stock > 0 ? `${product.stock} units ready to ship` : "Out of stock"}
           </dd>
         </div>

@@ -34,12 +34,12 @@ export default function ProductSidebar() {
   return (
     <aside
       aria-label="Product navigation"
-      className="w-full shrink-0 rounded-2xl border border-[#E8E0D5] bg-white p-6 shadow-xs lg:w-64"
+      className="w-full shrink-0 rounded-xl border border-gray-200 bg-white p-6 shadow-xs lg:w-64"
     >
       <div className="space-y-6">
         {sidebarSections.map((section) => (
           <div key={section.title}>
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-blue-600">
               {section.title}
             </h2>
             <ul className="mt-3 space-y-1">
@@ -47,7 +47,7 @@ export default function ProductSidebar() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="block rounded-lg px-3 py-1.5 text-sm font-medium text-[#5E544C] transition-colors hover:bg-[#FDF2ED] hover:text-[#C85A32]"
+                    className="block rounded-lg px-3 py-1.5 text-sm text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
                   >
                     {item.label}
                   </Link>

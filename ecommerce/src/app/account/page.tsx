@@ -8,14 +8,14 @@ export default async function AccountPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
-      <div className="rounded-2xl border border-[#E8E0D5] bg-white p-8 shadow-xs">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+      <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
+        <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
           Dynamic Rendering · /account
         </p>
-        <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#241E1A]">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
           My Account
         </h1>
-        <p className="mt-3 max-w-2xl text-[#5E544C]">
+        <p className="mt-3 max-w-2xl text-gray-600">
           This Server Component reads request cookies using{" "}
           <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">
             cookies()
@@ -57,7 +57,7 @@ export default async function AccountPage() {
         <div className="mt-8">
           <Link
             href="/products"
-            className="inline-block rounded-full bg-[#C85A32] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#B04A26]"
+            className="inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
             Browse Products
           </Link>

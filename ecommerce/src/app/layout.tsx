@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
@@ -9,23 +9,15 @@ const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: "My E-commerce Store",
-  description: "Thoughtfully curated goods and everyday essentials.",
+  description: "Modern E-commerce Storefront built with Next.js App Router",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${jakartaSans.variable} ${fraunces.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-[#FAF7F2] font-sans text-[#241E1A]">
+    <html lang="en" className={`${jakartaSans.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-gray-50 font-sans text-gray-900">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -7,8 +7,6 @@ const featuredPlaceholders = [
     title: "Minimalist Leather Tote",
     description: "Structured everyday tote crafted for work and weekend travel.",
     price: "$128.00",
-    accent: "bg-[#FDF2ED] text-[#C85A32]",
-    cardBg: "from-[#FDF2ED] to-[#F7E8DF]",
   },
   {
     id: 2,
@@ -16,8 +14,6 @@ const featuredPlaceholders = [
     title: "Matte Ceramic Pour-Over Set",
     description: "Hand-finished stoneware dripper and carafe for daily brewing.",
     price: "$64.00",
-    accent: "bg-[#EDF5F2] text-[#2D5A4C]",
-    cardBg: "from-[#EDF5F2] to-[#DFECE7]",
   },
   {
     id: 3,
@@ -25,8 +21,6 @@ const featuredPlaceholders = [
     title: "Organic Cotton Overshirt",
     description: "Breathable midweight twill tailored with a relaxed, clean fit.",
     price: "$96.00",
-    accent: "bg-[#F5EFE6] text-[#8A5A2B]",
-    cardBg: "from-[#F5EFE6] to-[#EAE0D0]",
   },
 ];
 
@@ -37,127 +31,80 @@ export default function Home() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#E8E0D5] bg-gradient-to-br from-[#FDF2ED] via-[#FAF7F2] to-[#EDF5F2]">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 sm:py-28 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            <span className="inline-flex items-center rounded-full border border-[#E8C5B5] bg-[#FDF2ED] px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
-              Seasonal Collection · Handpicked
+      <section className="border-b border-gray-200 bg-gradient-to-b from-blue-50/70 to-white">
+        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+              New Collection
             </span>
-            <h1 className="font-display mt-5 text-4xl font-bold tracking-tight text-[#241E1A] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
               {storeName}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#5E544C]">
-              Thoughtfully designed goods for everyday living. Discover warm,
-              timeless essentials crafted with honest materials and enduring
-              simplicity.
+            <p className="mt-5 text-lg leading-relaxed text-gray-600">
+              Thoughtfully designed goods for everyday living. Discover quality
+              essentials built for comfort, durability, and modern style.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/products"
-                className="rounded-full bg-[#C85A32] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B04A26]"
+                className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
               >
                 Shop Collection
               </Link>
               <Link
                 href="/categories"
-                className="rounded-full border border-[#D7CEC2] bg-white px-6 py-3.5 text-sm font-semibold text-[#241E1A] transition-colors hover:bg-[#F5EFE6]"
+                className="rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
               >
-                Explore Categories
+                Browse Categories
               </Link>
             </div>
-            <div className="mt-10 flex flex-wrap gap-6 border-t border-[#E8E0D5] pt-6 text-xs font-medium text-[#5E544C]">
-              <span>Free shipping over $75</span>
-              <span>·</span>
-              <span>30-day easy returns</span>
-              <span>·</span>
-              <span>Crafted in small batches</span>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-[#E8E0D5] bg-white/80 p-8 shadow-sm backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#2D5A4C]">
-              Why Shop With Us
+            <p className="mt-6 text-sm text-gray-500">
+              Free shipping on orders over $75 · Easy 30-day returns
             </p>
-            <div className="mt-5 space-y-5">
-              <div className="rounded-xl bg-[#FAF7F2] p-4">
-                <h2 className="text-sm font-semibold text-[#241E1A]">
-                  Warm Minimalist Aesthetic
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#5E544C]">
-                  Objects chosen to bring calm, texture, and lasting utility to
-                  your daily routine.
-                </p>
-              </div>
-              <div className="rounded-xl bg-[#FDF2ED] p-4">
-                <h2 className="text-sm font-semibold text-[#241E1A]">
-                  Direct From Makers
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#5E544C]">
-                  Transparent sourcing and fair pricing with zero unnecessary
-                  markups.
-                </p>
-              </div>
-              <div className="rounded-xl bg-[#EDF5F2] p-4">
-                <h2 className="text-sm font-semibold text-[#241E1A]">
-                  Manage Catalog Live
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#5E544C]">
-                  Powered by MongoDB &amp; Next.js App Router—browse or add
-                  products in Admin.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Highlights */}
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+      {/* Featured Products */}
+      <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
-              Editor&apos;s Picks
-            </p>
-            <h2 className="font-display mt-1 text-3xl font-semibold tracking-tight text-[#241E1A]">
+            <h2 className="text-2xl font-bold tracking-tight text-gray-900">
               Featured Highlights
             </h2>
-            <p className="mt-1 text-sm text-[#5E544C]">
-              A preview of our seasonal essentials.
+            <p className="mt-1 text-sm text-gray-600">
+              A preview of our popular seasonal essentials.
             </p>
           </div>
           <Link
             href="/products"
-            className="text-sm font-semibold text-[#C85A32] hover:underline"
+            className="text-sm font-semibold text-blue-600 hover:underline"
           >
             View all products &rarr;
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredPlaceholders.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between rounded-2xl border border-[#E8E0D5] bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+              className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
             >
               <div>
-                <div
-                  className={`flex h-44 items-center justify-center rounded-xl bg-gradient-to-br ${item.cardBg} text-xs font-semibold uppercase tracking-widest text-[#5E544C]`}
-                >
-                  {item.category}
+                <div className="flex h-44 items-center justify-center rounded-lg bg-gray-100 text-xs font-medium uppercase tracking-wider text-gray-400">
+                  Product Preview
                 </div>
-                <span
-                  className={`mt-5 inline-block rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${item.accent}`}
-                >
+                <span className="mt-4 inline-block rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
                   {item.category}
                 </span>
-                <h3 className="mt-2.5 text-lg font-semibold text-[#241E1A]">
+                <h3 className="mt-2 text-lg font-semibold text-gray-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5E544C]">
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">
                   {item.description}
                 </p>
               </div>
-              <p className="mt-5 border-t border-[#F2ECE4] pt-4 text-base font-bold text-[#241E1A]">
+              <p className="mt-5 border-t border-gray-100 pt-4 text-base font-bold text-gray-900">
                 {item.price}
               </p>
             </article>

@@ -47,15 +47,15 @@ export default async function ProductDetailPage({
   const imageSrc = product.image || product.images?.[0] || "/images/logo.png";
 
   return (
-    <div className="space-y-6 rounded-2xl border border-[#E8E0D5] bg-white p-8 shadow-xs">
-      <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+    <div className="space-y-6 rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
+      <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
         Product Details · Server Component
       </p>
 
       {/* Server-rendered product details composed inside a Client Component via children */}
       <InteractiveWrapper>
         <div className="grid gap-8 md:grid-cols-[240px_1fr]">
-          <div className="relative h-60 w-full overflow-hidden rounded-xl border border-[#E8E0D5] bg-white">
+          <div className="relative h-60 w-full overflow-hidden rounded-lg border border-gray-200 bg-white">
             <Image
               src={imageSrc}
               alt={product.name}
@@ -66,30 +66,30 @@ export default async function ProductDetailPage({
           </div>
 
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C85A32]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
               <span>{product.brand}</span>
               <span>·</span>
               <span>{product.category}</span>
               <span>·</span>
-              <span className="text-[#8C7F75]">ID: {product.id}</span>
+              <span className="text-gray-400">ID: {product.id}</span>
             </div>
 
-            <h1 className="font-display mt-2 text-2xl font-bold tracking-tight text-[#241E1A] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
               {product.name}
             </h1>
 
-            <p className="mt-3 text-sm leading-relaxed text-[#5E544C]">
+            <p className="mt-3 text-sm leading-relaxed text-gray-600">
               {product.description}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-4">
-              <p className="text-2xl font-bold text-[#241E1A]">
+              <p className="text-2xl font-bold text-gray-900">
                 {formatPrice(product.price)}
               </p>
-              <span className="rounded-full bg-[#EDF5F2] px-3 py-1 text-xs font-semibold text-[#2D5A4C]">
+              <span className="rounded-md bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                 ★ {Number(product.rating).toFixed(1)} / 5
               </span>
-              <span className="rounded-full bg-[#FDF2ED] px-3 py-1 text-xs font-semibold text-[#C85A32]">
+              <span className="rounded-md bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                 In Stock: {product.stock}
               </span>
             </div>

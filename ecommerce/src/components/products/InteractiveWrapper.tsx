@@ -13,20 +13,20 @@ export default function InteractiveWrapper({
 
   return (
     <div
-      className={`rounded-2xl border p-6 transition-colors ${
+      className={`rounded-xl border p-6 transition-colors ${
         highlighted
-          ? "border-[#C85A32] bg-[#FDF2ED]"
-          : "border-[#E8E0D5] bg-[#FAF7F2]"
+          ? "border-blue-500 bg-blue-50/40"
+          : "border-gray-200 bg-gray-50"
       }`}
     >
-      <div className="mb-4 flex items-center justify-between gap-4 border-b border-[#E8E0D5] pb-3">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7F75]">
+      <div className="mb-4 flex items-center justify-between gap-4 border-b border-gray-200 pb-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
           Product Overview
         </span>
         <button
           type="button"
           onClick={() => setHighlighted((prev) => !prev)}
-          className="rounded-full border border-[#D7CEC2] bg-white px-3.5 py-1 text-xs font-medium text-[#5E544C] hover:bg-[#EFE8DE]"
+          className="rounded-md border border-gray-300 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-100"
         >
           {highlighted ? "Reset Highlight" : "Highlight Details"}
         </button>

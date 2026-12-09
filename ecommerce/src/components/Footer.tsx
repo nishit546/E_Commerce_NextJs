@@ -14,27 +14,24 @@ export default function Footer() {
     process.env.NEXT_PUBLIC_STORE_NAME || "My E-commerce Store";
 
   return (
-    <footer className="border-t border-[#E8E0D5] bg-[#1F2924] text-[#F5EFE6]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-gray-200 bg-white">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-display text-xl font-semibold text-white">
-            {storeName}
+          <p className="text-base font-bold text-gray-900">{storeName}</p>
+          <p className="mt-1 max-w-sm text-sm text-gray-500">
+            Quality products and everyday essentials delivered to your door.
           </p>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#C9C1B6]">
-            Thoughtfully designed goods and warm everyday essentials crafted for
-            modern living.
-          </p>
-          <p className="mt-4 text-xs text-[#9E9589]">
+          <p className="mt-3 text-xs text-gray-400">
             &copy; {new Date().getFullYear()} {storeName}. All rights reserved.
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3">
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-6">
           {footerLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#E2D9CE] transition-colors hover:text-[#F4A27E]"
+              className="text-sm font-medium text-gray-600 transition-colors hover:text-blue-600"
             >
               {link.label}
             </Link>
