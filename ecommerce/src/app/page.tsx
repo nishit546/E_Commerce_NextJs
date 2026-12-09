@@ -1,100 +1,125 @@
 import Image from "next/image";
 import Link from "next/link";
+import ProductCard from "@/components/products/ProductCard";
+import { getProducts } from "@/lib/services/product.service";
 
-const featuredProducts = [
+export const revalidate = 60;
+
+const departments = [
   {
-    id: 1,
-    category: "Accessories",
-    href: "/products?category=accessories",
-    title: "Structured Everyday Tote",
-    description: "Spacious canvas and leather tote crafted for work and weekend travel.",
-    price: "$128.00",
-    image:
-      "https://images.unsplash.com/photo-1622560480605-d83c5a5f2c52?w=600&h=450&fit=crop&auto=format&q=80",
+    name: "Electronics",
+    description: "Headphones, mobile gear, and studio tech",
+    href: "/products?category=electronics",
   },
   {
-    id: 2,
-    category: "Home",
-    href: "/products?category=home",
-    title: "Ceramic Pour-Over Coffee Set",
-    description: "Hand-glazed stoneware dripper and carafe for daily brewing.",
-    price: "$54.00",
-    image:
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=450&fit=crop&auto=format&q=80",
-  },
-  {
-    id: 3,
-    category: "Clothing",
+    name: "Clothing",
+    description: "Everyday cotton layers and outerwear",
     href: "/products?category=clothing",
-    title: "Organic Cotton Overshirt",
-    description: "Breathable midweight cotton twill tailored with a relaxed, clean fit.",
-    price: "$96.00",
-    image:
-      "https://images.unsplash.com/photo-1523381210434-52494de1db93?w=600&h=450&fit=crop&auto=format&q=80",
+  },
+  {
+    name: "Accessories",
+    description: "Leather bags, sleeves, and daily carry",
+    href: "/products?category=accessories",
+  },
+  {
+    name: "Home",
+    description: "Ceramics, textiles, and living room pieces",
+    href: "/products?category=home",
   },
 ];
 
-export default function Home() {
+export default async function Home() {
   const storeName =
     process.env.NEXT_PUBLIC_STORE_NAME || "My E-commerce Store";
+
+  const { data: catalogProducts } = await getProducts({ limit: 6 });
 
   return (
     <div>
       {/* Hero Section */}
-      <section className="border-b border-gray-200 bg-gradient-to-b from-blue-50/70 to-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-2">
+      <section className="border-b border-gray-200 bg-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-              New Season Arrivals
-            </span>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
+              Everyday Essentials
+            </p>
+            <h1 className="mt-3 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
               {storeName}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-gray-600">
-              Thoughtfully designed goods for everyday living. Discover quality
-              essentials built for comfort, durability, and modern style.
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-gray-600 sm:text-lg">
+              Thoughtfully designed electronics, apparel, and home goods crafted
+              for reliable everyday use.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/products"
-                className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
+                className="rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
               >
                 Shop Collection
               </Link>
               <Link
                 href="/categories"
-                className="rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                className="rounded-md border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
               >
                 Browse Categories
               </Link>
             </div>
-            <p className="mt-6 text-sm text-gray-500">
-              Free shipping on orders over $75 · Easy 30-day returns
-            </p>
           </div>
 
-          <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm sm:h-96">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
             <Image
               src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900&h=700&fit=crop&auto=format&q=80"
               alt="Curated electronics and everyday essentials"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover"
             />
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      {/* Shop by Department */}
+      <section className="mx-auto max-w-6xl px-6 pt-14">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="text-xl font-bold tracking-tight text-gray-900">
+            Shop by Department
+          </h2>
+          <Link
+            href="/categories"
+            className="text-sm font-medium text-blue-600 hover:underline"
+          >
+            All departments &rarr;
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {departments.map((dept) => (
+            <Link
+              key={dept.name}
+              href={dept.href}
+              className="rounded-lg border border-gray-200 bg-white p-5 transition-colors hover:border-blue-300 hover:bg-blue-50/30"
+            >
+              <h3 className="text-base font-semibold text-gray-900">
+                {dept.name}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+                {dept.description}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* New Arrivals (Live from MongoDB) */}
+      <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-gray-900">
-              Featured Highlights
+              New Arrivals
             </h2>
             <p className="mt-1 text-sm text-gray-600">
-              Popular essentials handpicked from our catalog.
+              Latest additions from our store catalog.
             </p>
           </div>
           <Link
@@ -105,38 +130,69 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProducts.map((item) => (
-            <Link
-              key={item.id}
-              href={item.href}
-              className="group flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-md"
-            >
-              <div>
-                <div className="relative h-48 w-full overflow-hidden rounded-lg bg-gray-100">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <span className="mt-4 inline-block rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
-                  {item.category}
-                </span>
-                <h3 className="mt-2 text-lg font-semibold text-gray-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
-                  {item.description}
-                </p>
-              </div>
-              <p className="mt-5 border-t border-gray-100 pt-4 text-base font-bold text-gray-900">
-                {item.price}
+        {catalogProducts.length === 0 ? (
+          <div className="mt-6 rounded-lg border border-gray-200 bg-white p-8 text-center">
+            <p className="text-sm text-gray-600">
+              No products available right now.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {catalogProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Brand Promise Strip */}
+      <section className="border-t border-gray-200 bg-white">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+              Built for everyday reliability
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-gray-600">
+              Every product in our store is chosen for practical design, honest
+              materials, and dependable performance. Backed by straightforward
+              shipping and responsive customer support.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/about"
+                className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                Our Story
+              </Link>
+              <Link
+                href="/contact"
+                className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                Contact Support
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-lg border border-gray-200 bg-[#F7F7F8] p-4">
+              <p className="text-sm font-semibold text-gray-900">Free Shipping</p>
+              <p className="mt-1 text-xs text-gray-600">
+                On all orders over $75.
               </p>
-            </Link>
-          ))}
+            </div>
+            <div className="rounded-lg border border-gray-200 bg-[#F7F7F8] p-4">
+              <p className="text-sm font-semibold text-gray-900">30-Day Returns</p>
+              <p className="mt-1 text-xs text-gray-600">
+                Simple, no-hassle exchanges.
+              </p>
+            </div>
+            <div className="rounded-lg border border-gray-200 bg-[#F7F7F8] p-4">
+              <p className="text-sm font-semibold text-gray-900">Verified Stock</p>
+              <p className="mt-1 text-xs text-gray-600">
+                Live inventory tracking.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </div>
