@@ -1,12 +1,19 @@
 import Link from "next/link";
 
-const footerLinks = [
-  { label: "Products", href: "/products" },
-  { label: "Categories", href: "/categories" },
-  { label: "About", href: "/about" },
+const shopLinks = [
+  { label: "All Products", href: "/products" },
+  { label: "Electronics", href: "/products?category=electronics" },
+  { label: "Clothing", href: "/products?category=clothing" },
+  { label: "Accessories", href: "/products?category=accessories" },
+  { label: "Home", href: "/products?category=home" },
+];
+
+const supportLinks = [
+  { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Terms", href: "/terms" },
-  { label: "Account", href: "/account" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "My Account", href: "/account" },
+  { label: "Admin Inventory", href: "/admin/products" },
 ];
 
 export default function Footer() {
@@ -15,28 +22,59 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-base font-bold text-gray-900">{storeName}</p>
-          <p className="mt-1 max-w-sm text-sm text-gray-500">
-            Quality products and everyday essentials delivered to your door.
-          </p>
-          <p className="mt-3 text-xs text-gray-400">
-            &copy; {new Date().getFullYear()} {storeName}. All rights reserved.
-          </p>
+      <div className="mx-auto max-w-6xl px-6 py-12">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+          <div>
+            <p className="text-base font-bold text-gray-900">{storeName}</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-gray-500">
+              Thoughtfully curated essentials for everyday living—electronics,
+              apparel, accessories, and home goods built to last.
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-900">
+              Shop
+            </p>
+            <ul className="mt-3 space-y-2">
+              {shopLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-gray-600 transition-colors hover:text-gray-900"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-900">
+              Company &amp; Support
+            </p>
+            <ul className="mt-3 space-y-2">
+              {supportLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-gray-600 transition-colors hover:text-gray-900"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-6">
-          {footerLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-gray-600 transition-colors hover:text-blue-600"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-gray-100 pt-6 text-xs text-gray-500 sm:flex-row sm:items-center">
+          <p>
+            &copy; {new Date().getFullYear()} {storeName}. All rights reserved.
+          </p>
+          <p>Free shipping over $75 · 30-day returns</p>
+        </div>
       </div>
     </footer>
   );
