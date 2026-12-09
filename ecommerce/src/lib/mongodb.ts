@@ -27,12 +27,15 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     return cached.conn;
   }
 
-  const mongoUri = process.env.MONGODB_URI;
-  if (!mongoUri) {
+  const rawUri = process.env.MONGODB_URI;
+  if (!rawUri) {
     throw new Error(
       "Missing MONGODB_URI environment variable. Please set it in .env.local."
     );
   }
+
+  // Normalize accidental double slash before the database name (e.g. host//ecommerce -> host/ecommerce)
+  const mongoUri = rawUri.replace(/(mongodb(?:\+srv)?:\/\/[^/]+)\/\//, "$1/");
 
   if (!cached.promise) {
     cached.promise = mongoose

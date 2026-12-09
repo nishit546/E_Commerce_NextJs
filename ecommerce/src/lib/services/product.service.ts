@@ -93,8 +93,9 @@ export async function getProducts(
 
 export async function getProductById(
   id: string,
-  _options?: { noStore?: boolean }
+  options?: { noStore?: boolean }
 ): Promise<Product | null> {
+  void options;
   await connectToDatabase();
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
