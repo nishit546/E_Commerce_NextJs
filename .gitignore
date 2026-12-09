@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Dependencies & Build
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Environment
+.env*
+!.env.example
