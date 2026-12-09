@@ -8,15 +8,14 @@ export default function NewProductPage() {
       <div className="rounded-xl border border-slate-200 bg-white p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-              Admin · /admin/products/new
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+              Inventory
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
               Add New Product
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Validated with Zod + React Hook Form on the client and re-validated
-              inside the Server Action.
+            <p className="mt-1 text-sm text-gray-600">
+              Fill in the product details below to add an item to your store.
             </p>
           </div>
 

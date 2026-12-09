@@ -7,23 +7,14 @@ export default function TermsPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="rounded-xl border border-slate-200 bg-white p-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-            Support · /terms
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+            Store Policies
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-3 max-w-2xl text-slate-600">
-            Standard storefront terms for {storeName}. This static route is
-            organized inside the{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">
-              (support)
-            </code>{" "}
-            route group without affecting the{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">
-              /terms
-            </code>{" "}
-            URL.
+          <p className="mt-3 max-w-2xl text-gray-600">
+            Standard storefront terms and conditions for {storeName}.
           </p>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-slate-600">

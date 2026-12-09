@@ -35,7 +35,7 @@ export default async function AdminProductsPage({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-              Admin Management · /admin/products
+              Inventory
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
               Manage Products

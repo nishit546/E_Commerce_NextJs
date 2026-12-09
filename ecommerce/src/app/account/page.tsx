@@ -10,21 +10,13 @@ export default async function AccountPage() {
     <div className="mx-auto max-w-6xl px-6 py-16">
       <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
         <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-          Dynamic Rendering · /account
+          Account Preferences
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
           My Account
         </h1>
         <p className="mt-3 max-w-2xl text-gray-600">
-          This Server Component reads request cookies using{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">
-            cookies()
-          </code>{" "}
-          from{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">
-            next/headers
-          </code>
-          , so Next.js renders it dynamically on every incoming request.
+          View your current storefront preferences and session details.
         </p>
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">

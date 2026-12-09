@@ -15,7 +15,7 @@ export default async function ProductExtraInfo({
   return (
     <div className="rounded-xl border border-gray-200 bg-gray-50 p-6">
       <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-        Additional Product Information · Suspense Section
+        Specifications &amp; Availability
       </p>
       <dl className="mt-4 grid gap-4 sm:grid-cols-3">
         <div className="rounded-lg border border-gray-200 bg-white p-4">

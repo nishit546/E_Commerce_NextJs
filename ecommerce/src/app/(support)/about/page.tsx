@@ -8,7 +8,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-6xl px-6 py-16">
       <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
         <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-          Static Rendering · /about
+          Our Story
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
           About {storeName}
@@ -31,11 +31,11 @@ export default function AboutPage() {
           </div>
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-5">
             <h2 className="text-sm font-semibold text-gray-900">
-              Static Performance
+              Fast &amp; Reliable
             </h2>
             <p className="mt-1.5 text-sm text-gray-600">
-              This page is statically rendered at build time with zero
-              request-specific dependencies.
+              Clean browsing, transparent pricing, and dependable delivery on
+              every order.
             </p>
           </div>
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-5">

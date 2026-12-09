@@ -59,7 +59,7 @@ export default async function ProductsPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            Store Catalog · MongoDB + ISR (60s)
+            Our Collection
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
             Products

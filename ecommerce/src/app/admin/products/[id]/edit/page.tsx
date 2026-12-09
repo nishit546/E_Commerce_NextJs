@@ -27,10 +27,10 @@ export default async function EditProductPage({
       <div className="rounded-xl border border-slate-200 bg-white p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-              Admin · /admin/products/{product.id}/edit
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+              Inventory
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
               Edit Product
             </h1>
             <p className="mt-1 text-sm text-slate-600">

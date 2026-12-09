@@ -8,8 +8,8 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="rounded-xl border border-slate-200 bg-white p-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-            Support · /contact
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+            Customer Support
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
             Contact {storeName}

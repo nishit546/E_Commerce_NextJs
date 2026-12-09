@@ -49,7 +49,7 @@ export default async function ProductDetailPage({
   return (
     <div className="space-y-6 rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
       <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-        Product Details · Server Component
+        Product Details
       </p>
 
       {/* Server-rendered product details composed inside a Client Component via children */}
