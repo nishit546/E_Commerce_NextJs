@@ -120,6 +120,8 @@ export default async function ProductDetailPage({
           <AddToCartButton
             productId={String(product.id)}
             productName={product.name}
+            price={typeof product.price === "number" ? product.price : 0}
+            image={imageSrc}
           />
           <BackButton label="Back to Previous Page" />
           <Link

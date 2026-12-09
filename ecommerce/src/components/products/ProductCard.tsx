@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import QuickAddButton from "@/components/products/QuickAddButton";
 import type { Product } from "@/types/product";
 
 interface ProductCardProps {
@@ -15,13 +16,11 @@ function formatPrice(price: number | boolean): string {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const imageSrc = product.image || product.images?.[0] || "/images/logo.png";
+  const numericPrice = typeof product.price === "number" ? product.price : 0;
 
   return (
-    <Link
-      href={`/products/${product.id}`}
-      className="group flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 transition-colors hover:border-gray-300"
-    >
-      <div>
+    <article className="group flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4 transition-colors hover:border-gray-300">
+      <Link href={`/products/${product.id}`} className="block">
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-100">
           <Image
             src={imageSrc}
@@ -41,19 +40,31 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-600">
           {product.description}
         </p>
-      </div>
+      </Link>
 
-      <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
-        <span className="text-sm font-bold text-gray-900">
-          {formatPrice(product.price)}
-        </span>
-        <span className="text-xs font-medium text-gray-500">
-          ★ {Number(product.rating).toFixed(1)} ·{" "}
-          <span className={product.stock > 0 ? "text-emerald-700" : "text-rose-600"}>
-            {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
+      <div className="mt-4 border-t border-gray-100 pt-3">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-bold text-gray-900">
+            {formatPrice(product.price)}
           </span>
-        </span>
+          <span className="text-xs font-medium text-gray-500">
+            ★ {Number(product.rating).toFixed(1)} ·{" "}
+            <span
+              className={product.stock > 0 ? "text-emerald-700" : "text-rose-600"}
+            >
+              {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
+            </span>
+          </span>
+        </div>
+
+        <QuickAddButton
+          id={String(product.id)}
+          name={product.name}
+          price={numericPrice}
+          image={imageSrc}
+          inStock={product.stock > 0}
+        />
       </div>
-    </Link>
+    </article>
   );
 }
