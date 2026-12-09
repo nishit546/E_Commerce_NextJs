@@ -1,26 +1,36 @@
+import Image from "next/image";
 import Link from "next/link";
 
-const featuredPlaceholders = [
+const featuredProducts = [
   {
     id: 1,
-    category: "Everyday Carry",
-    title: "Minimalist Leather Tote",
-    description: "Structured everyday tote crafted for work and weekend travel.",
+    category: "Accessories",
+    href: "/products?category=accessories",
+    title: "Structured Everyday Tote",
+    description: "Spacious canvas and leather tote crafted for work and weekend travel.",
     price: "$128.00",
+    image:
+      "https://images.unsplash.com/photo-1622560480605-d83c5a5f2c52?w=600&h=450&fit=crop&auto=format&q=80",
   },
   {
     id: 2,
-    category: "Home & Living",
-    title: "Matte Ceramic Pour-Over Set",
-    description: "Hand-finished stoneware dripper and carafe for daily brewing.",
-    price: "$64.00",
+    category: "Home",
+    href: "/products?category=home",
+    title: "Ceramic Pour-Over Coffee Set",
+    description: "Hand-glazed stoneware dripper and carafe for daily brewing.",
+    price: "$54.00",
+    image:
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=450&fit=crop&auto=format&q=80",
   },
   {
     id: 3,
-    category: "Apparel",
+    category: "Clothing",
+    href: "/products?category=clothing",
     title: "Organic Cotton Overshirt",
-    description: "Breathable midweight twill tailored with a relaxed, clean fit.",
+    description: "Breathable midweight cotton twill tailored with a relaxed, clean fit.",
     price: "$96.00",
+    image:
+      "https://images.unsplash.com/photo-1523381210434-52494de1db93?w=600&h=450&fit=crop&auto=format&q=80",
   },
 ];
 
@@ -32,10 +42,10 @@ export default function Home() {
     <div>
       {/* Hero Section */}
       <section className="border-b border-gray-200 bg-gradient-to-b from-blue-50/70 to-white">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-          <div className="max-w-2xl">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-2">
+          <div>
             <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-              New Collection
+              New Season Arrivals
             </span>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
               {storeName}
@@ -62,6 +72,17 @@ export default function Home() {
               Free shipping on orders over $75 · Easy 30-day returns
             </p>
           </div>
+
+          <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm sm:h-96">
+            <Image
+              src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900&h=700&fit=crop&auto=format&q=80"
+              alt="Curated electronics and everyday essentials"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
@@ -73,7 +94,7 @@ export default function Home() {
               Featured Highlights
             </h2>
             <p className="mt-1 text-sm text-gray-600">
-              A preview of our popular seasonal essentials.
+              Popular essentials handpicked from our catalog.
             </p>
           </div>
           <Link
@@ -85,14 +106,21 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredPlaceholders.map((item) => (
-            <article
+          {featuredProducts.map((item) => (
+            <Link
               key={item.id}
-              className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+              href={item.href}
+              className="group flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-md"
             >
               <div>
-                <div className="flex h-44 items-center justify-center rounded-lg bg-gray-100 text-xs font-medium uppercase tracking-wider text-gray-400">
-                  Product Preview
+                <div className="relative h-48 w-full overflow-hidden rounded-lg bg-gray-100">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
                 <span className="mt-4 inline-block rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
                   {item.category}
@@ -100,14 +128,14 @@ export default function Home() {
                 <h3 className="mt-2 text-lg font-semibold text-gray-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
                   {item.description}
                 </p>
               </div>
               <p className="mt-5 border-t border-gray-100 pt-4 text-base font-bold text-gray-900">
                 {item.price}
               </p>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
