@@ -31,16 +31,16 @@ export default async function AdminProductsPage({
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">
-      <div className="rounded-xl border border-slate-200 bg-white p-8">
+      <div className="rounded-2xl border border-[#E8E0D5] bg-white p-8 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
               Admin Management · /admin/products
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#241E1A]">
               Manage Products
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-[#5E544C]">
               Showing page {pagination.currentPage} of {pagination.totalPages} (
               {pagination.totalProducts} total products).
             </p>
@@ -48,52 +48,54 @@ export default async function AdminProductsPage({
 
           <Link
             href="/admin/products/new"
-            className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+            className="rounded-full bg-[#C85A32] px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#B04A26]"
           >
             + Add Product
           </Link>
         </div>
 
-        <div className="mt-8 overflow-x-auto">
+        <div className="mt-8 overflow-x-auto rounded-xl border border-[#E8E0D5]">
           <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <th className="py-3 pr-4">ID</th>
-                <th className="py-3 pr-4">Name</th>
-                <th className="py-3 pr-4">Category</th>
-                <th className="py-3 pr-4">Price</th>
-                <th className="py-3 pr-4">Stock</th>
-                <th className="py-3 text-right">Actions</th>
+            <thead className="bg-[#FAF7F2]">
+              <tr className="border-b border-[#E8E0D5] text-xs font-semibold uppercase tracking-wider text-[#8C7F75]">
+                <th className="px-4 py-3.5">ID</th>
+                <th className="px-4 py-3.5">Name</th>
+                <th className="px-4 py-3.5">Category</th>
+                <th className="px-4 py-3.5">Price</th>
+                <th className="px-4 py-3.5">Stock</th>
+                <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#F2ECE4]">
               {productList.map((product) => (
-                <tr key={product.id} className="hover:bg-slate-50/70">
-                  <td className="py-3.5 pr-4 font-mono text-xs text-slate-500">
+                <tr key={product.id} className="hover:bg-[#FAF7F2]/60">
+                  <td className="px-4 py-3.5 font-mono text-xs text-[#8C7F75]">
                     {product.id}
                   </td>
-                  <td className="py-3.5 pr-4 font-medium text-slate-900">
+                  <td className="px-4 py-3.5 font-medium text-[#241E1A]">
                     <Link
                       href={`/products/${product.id}`}
-                      className="hover:underline"
+                      className="hover:text-[#C85A32] hover:underline"
                     >
                       {product.name}
                     </Link>
                   </td>
-                  <td className="py-3.5 pr-4 text-slate-600">
-                    {product.category}
+                  <td className="px-4 py-3.5 text-[#5E544C]">
+                    <span className="rounded-full bg-[#FDF2ED] px-2.5 py-0.5 text-xs font-medium text-[#C85A32]">
+                      {product.category}
+                    </span>
                   </td>
-                  <td className="py-3.5 pr-4 font-medium text-slate-900">
+                  <td className="px-4 py-3.5 font-semibold text-[#241E1A]">
                     {formatPrice(product.price)}
                   </td>
-                  <td className="py-3.5 pr-4 text-slate-600">
+                  <td className="px-4 py-3.5 text-[#2D5A4C] font-medium">
                     {product.stock}
                   </td>
-                  <td className="py-3.5 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <div className="inline-flex items-center gap-2">
                       <Link
                         href={`/admin/products/${product.id}/edit`}
-                        className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        className="rounded-full border border-[#D7CEC2] bg-white px-3.5 py-1.5 text-xs font-medium text-[#241E1A] hover:bg-[#FAF7F2]"
                       >
                         Edit
                       </Link>

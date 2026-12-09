@@ -288,14 +288,14 @@ export default function ProductForm({
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-slate-900 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-full bg-[#C85A32] px-7 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#B04A26] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitLabel}
         </button>
 
         <Link
           href="/admin/products"
-          className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="rounded-full border border-[#D7CEC2] px-5 py-2.5 text-sm font-medium text-[#5E544C] hover:bg-[#FAF7F2]"
         >
           Cancel
         </Link>

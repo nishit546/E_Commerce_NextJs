@@ -42,7 +42,7 @@ export default function ContactSubmitDemo() {
           type="button"
           onClick={handleSubmitMessage}
           disabled={submitted}
-          className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-full bg-[#C85A32] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B04A26] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitted ? "Redirecting..." : "Submit Message"}
         </button>
