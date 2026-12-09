@@ -25,15 +25,15 @@ export default function AddToCartButton({
       <button
         type="button"
         onClick={handleAddToCart}
-        className="w-full rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 sm:w-auto"
+        className="w-full rounded-full bg-[#C85A32] px-7 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#B04A26] sm:w-auto"
       >
-        {added ? "Added to Cart" : "Add to Cart"}
+        {added ? "Added to Cart ✓" : "Add to Cart"}
       </button>
 
       {added && (
         <p
           role="status"
-          className="rounded-lg border border-teal-200 bg-teal-50 px-4 py-2.5 text-sm font-medium text-teal-800"
+          className="rounded-xl border border-[#B8D8CC] bg-[#EDF5F2] px-4 py-2.5 text-sm font-medium text-[#2D5A4C]"
         >
           {productName} (ID: {productId}) added to cart!
         </p>

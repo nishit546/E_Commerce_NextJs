@@ -22,10 +22,10 @@ const sidebarSections = [
   {
     title: "Brands",
     items: [
-      { label: "Apple", href: "/products?search=apple" },
-      { label: "Samsung", href: "/products?search=samsung" },
-      { label: "Sony", href: "/products?search=sony" },
-      { label: "Dell", href: "/products?search=dell" },
+      { label: "Apple", href: "/products?category=electronics" },
+      { label: "Samsung", href: "/products?category=electronics" },
+      { label: "Sony", href: "/products?category=electronics" },
+      { label: "Dell", href: "/products?category=electronics" },
     ],
   },
 ];
@@ -34,20 +34,20 @@ export default function ProductSidebar() {
   return (
     <aside
       aria-label="Product navigation"
-      className="w-full shrink-0 rounded-xl border border-slate-200 bg-white p-6 lg:w-64"
+      className="w-full shrink-0 rounded-2xl border border-[#E8E0D5] bg-white p-6 shadow-xs lg:w-64"
     >
       <div className="space-y-6">
         {sidebarSections.map((section) => (
           <div key={section.title}>
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
               {section.title}
             </h2>
-            <ul className="mt-3 space-y-1.5">
+            <ul className="mt-3 space-y-1">
               {section.items.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="block rounded-md px-2.5 py-1.5 text-sm text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                    className="block rounded-lg px-3 py-1.5 text-sm font-medium text-[#5E544C] transition-colors hover:bg-[#FDF2ED] hover:text-[#C85A32]"
                   >
                     {item.label}
                   </Link>
