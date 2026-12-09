@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import ProductCard from "@/components/products/ProductCard";
 import { getProducts } from "@/lib/services/product.service";
 
 interface ShopPageProps {
@@ -19,13 +19,6 @@ function mapSlugToCategory(segment: string): string {
   const lower = segment.toLowerCase();
   if (lower === "home-living" || lower === "home") return "Home";
   return formatSegmentLabel(lower);
-}
-
-function formatPrice(price: number | boolean): string {
-  if (typeof price === "number") {
-    return `$${price.toFixed(2)}`;
-  }
-  return "Available";
 }
 
 export default async function ShopCollectionPage({ params }: ShopPageProps) {
@@ -113,41 +106,7 @@ export default async function ShopCollectionPage({ params }: ShopPageProps) {
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <Link
-                key={product.id}
-                href={`/products/${product.id}`}
-                className="group flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-md"
-              >
-                <div>
-                  <div className="relative h-44 w-full overflow-hidden rounded-lg bg-gray-100">
-                    <Image
-                      src={product.image || "/images/logo.png"}
-                      alt={product.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <span className="mt-4 inline-block rounded-md bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
-                    {product.brand} · {product.category}
-                  </span>
-                  <h2 className="mt-2 line-clamp-1 text-base font-semibold text-gray-900">
-                    {product.name}
-                  </h2>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-600">
-                    {product.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-sm">
-                  <span className="font-bold text-gray-900">
-                    {formatPrice(product.price)}
-                  </span>
-                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
-                    ★ {Number(product.rating).toFixed(1)} · {product.stock} left
-                  </span>
-                </div>
-              </Link>
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         )}

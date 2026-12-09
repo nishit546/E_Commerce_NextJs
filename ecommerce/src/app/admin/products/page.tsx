@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import DeleteProductButton from "@/components/admin/DeleteProductButton";
 import { getProducts } from "@/lib/services/product.service";
@@ -75,9 +76,16 @@ export default async function AdminProductsPage({
                   <td className="px-4 py-3.5 font-medium text-gray-900">
                     <Link
                       href={`/products/${product.id}`}
-                      className="hover:text-blue-600 hover:underline"
+                      className="flex items-center gap-3 hover:text-blue-600"
                     >
-                      {product.name}
+                      <Image
+                        src={product.image || "/images/logo.png"}
+                        alt={product.name}
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0 rounded-md border border-gray-200 object-cover"
+                      />
+                      <span className="hover:underline">{product.name}</span>
                     </Link>
                   </td>
                   <td className="px-4 py-3.5 text-gray-600">
