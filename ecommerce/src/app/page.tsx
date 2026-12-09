@@ -3,7 +3,7 @@ import Link from "next/link";
 import ProductCard from "@/components/products/ProductCard";
 import { getProducts } from "@/lib/services/product.service";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const departments = [
   {
